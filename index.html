@@ -1,74 +1,82 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>عجلة القيم الست</title>
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>عجلة القيم</title>
+<meta name="claude:search" content="عجلة القيم: لعبة صفية يدير فيها الطالب عجلة من ست قيم ويجيب عن سؤال لكل قيمة، ثم يحصل على شهادة PDF. Spinning wheel school values quiz with certificate.">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;color:#202b68;background:linear-gradient(135deg,#fff0b8,#ffd9ec 35%,#d7f6ff 70%,#ddf8d8);min-height:100vh}
-header{text-align:center;padding:22px 12px 8px}h1{font-size:clamp(27px,6vw,43px);color:#176c58;margin:4px}header p{font-size:17px;color:#53647c}
-main{max-width:960px;margin:auto;padding:12px 14px 35px}.panel{background:#ffffffed;border:3px solid #ffcf65;border-radius:28px;padding:18px;box-shadow:0 14px 35px #4a3a7a25}
-.game{display:grid;grid-template-columns:minmax(270px,1fr) minmax(260px,1fr);gap:20px;align-items:center}
-.wheel-wrap{position:relative;width:100%;max-width:440px;margin:auto;aspect-ratio:1}
-#wheelSvg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 8px 10px #17345c25)}
-#wheelGroup{transform-origin:300px 300px;transition:transform 4.2s cubic-bezier(.12,.72,.12,1)}
-.slice-label{font-family:Tahoma,Arial,sans-serif;font-size:25px;font-weight:bold;fill:#fff;paint-order:stroke;stroke:#3335;stroke-width:1.2px}
-.pointer{position:absolute;top:-2px;left:50%;transform:translateX(-50%);z-index:2;width:0;height:0;border-left:18px solid transparent;border-right:18px solid transparent;border-top:38px solid #202b68;filter:drop-shadow(0 2px 2px #0003)}
-.actions{text-align:center;margin-top:14px}button{border:0;border-radius:18px;padding:14px 24px;font-size:18px;font-weight:bold;cursor:pointer;background:linear-gradient(135deg,#ff5c8a,#8056d9);color:white;box-shadow:0 5px 0 #583a9b}button:disabled{opacity:.55}
-.info h2{font-size:29px;color:#176c58;margin:0 0 10px}.info p{font-size:19px;line-height:1.9}.hint{background:linear-gradient(100deg,#fff0fa,#fff6d9);border-right:6px solid #ff9d43;padding:12px 14px;border-radius:13px;line-height:1.8}
-.progress{display:flex;gap:8px;justify-content:center;margin:15px 0;flex-wrap:wrap}.dot{width:14px;height:14px;border-radius:50%;background:#d6dfdf}.dot.done{background:#1c8b70}
-.certificate{display:none;margin-top:24px;padding:25px;background:#fffdf6;border:8px double #d7ad58;border-radius:18px;text-align:center;color:#263c59}.certificate h2{font-size:34px;color:#176c58;margin:5px}.certificate .award{font-size:50px}.certificate p{font-size:20px;line-height:1.9}
-.certificate input{font:inherit;font-size:20px;text-align:center;border:0;border-bottom:2px dashed #b88b3d;background:transparent;width:min(90%,350px);padding:8px;color:#17345c}
-.cert-footer{display:flex;justify-content:space-between;gap:20px;margin:30px 5% 5px;font-size:17px}.cert-footer strong{display:block;margin-top:10px}.print-btn{margin-top:18px;background:linear-gradient(135deg,#ff9f43,#ff5c8a);box-shadow:0 5px 0 #b63e69}
-.small{text-align:center;color:#65758a;font-size:14px;margin-top:14px}
-@media(max-width:720px){.game{grid-template-columns:1fr}.info{text-align:center}.info p{font-size:17px}.panel{padding:13px}}
-@media print{body{background:white!important}.no-print,header,.game,.progress,.small{display:none!important}main{padding:0}.panel{border:0;box-shadow:none;padding:0}.certificate{display:block!important;border:10px double #c89c45;border-radius:0;min-height:90vh;padding:55px 25px}.certificate input{border-bottom:1px solid #777}}
-</style></head><body>
-<header><h1>🌟 عجلة القيم الست 🌟</h1><p>ندور العجلة، نتعرّف على قيمنا الجميلة، ونطبقها في حياتنا</p></header>
-<main><section class="panel">
-<div class="game" id="game"><div>
-<div class="wheel-wrap"><div class="pointer"></div><svg id="wheelSvg" viewBox="0 0 600 600" role="img" aria-label="عجلة القيم الست">
-<g id="wheelGroup"><path d="M 300 300 L 300.00 14.00 A 286 286 0 0 1 547.68 157.00 Z" fill="#00A887" stroke="#fff8ed" stroke-width="7"/><text x="389.0" y="145.8" transform="rotate(30.0 389.0 145.8)" text-anchor="middle" dominant-baseline="middle" class="slice-label">الانتماء الوطني</text><path d="M 300 300 L 547.68 157.00 A 286 286 0 0 1 547.68 443.00 Z" fill="#FFAD32" stroke="#fff8ed" stroke-width="7"/><text x="478.0" y="300.0" transform="rotate(90.0 478.0 300.0)" text-anchor="middle" dominant-baseline="middle" class="slice-label">الانضباط</text><path d="M 300 300 L 547.68 443.00 A 286 286 0 0 1 300.00 586.00 Z" fill="#B45BE0" stroke="#fff8ed" stroke-width="7"/><text x="389.0" y="454.2" transform="rotate(150.0 389.0 454.2)" text-anchor="middle" dominant-baseline="middle" class="slice-label">التسامح</text><path d="M 300 300 L 300.00 586.00 A 286 286 0 0 1 52.32 443.00 Z" fill="#FF5D91" stroke="#fff8ed" stroke-width="7"/><text x="211.0" y="454.2" transform="rotate(210.0 211.0 454.2)" text-anchor="middle" dominant-baseline="middle" class="slice-label">التعاون</text><path d="M 300 300 L 52.32 443.00 A 286 286 0 0 1 52.32 157.00 Z" fill="#78B83D" stroke="#fff8ed" stroke-width="7"/><text x="122.0" y="300.0" transform="rotate(270.0 122.0 300.0)" text-anchor="middle" dominant-baseline="middle" class="slice-label">الأمانة</text><path d="M 300 300 L 52.32 157.00 A 286 286 0 0 1 300.00 14.00 Z" fill="#3989F5" stroke="#fff8ed" stroke-width="7"/><text x="211.0" y="145.8" transform="rotate(330.0 211.0 145.8)" text-anchor="middle" dominant-baseline="middle" class="slice-label">العزيمة</text></g>
-<circle cx="300" cy="300" r="48" fill="#fff" stroke="#ffbf3f" stroke-width="9"/>
-<text x="300" y="293" text-anchor="middle" font-size="23" font-weight="bold" fill="#176c58">قيمنا</text>
-<text x="300" y="322" text-anchor="middle" font-size="23" font-weight="bold" fill="#176c58">تجمعنا</text>
-</svg></div>
-<div class="actions"><button id="spin">🎡 أَدِر العجلة</button></div><div class="progress" id="progress"></div>
-</div><div class="info">
-<h2 id="valueTitle">اختاري قيمة وابدئي الرحلة!</h2>
-<p id="valueText">اضغطي على زر «أدر العجلة» لتظهر لك إحدى القيم الست.</p>
-<div class="hint" id="challenge">💡 بعد ظهور القيمة، اقرئي معناها وفكري كيف تطبقينها في المدرسة والمنزل.</div>
-<div class="actions"><button id="next" disabled>القيمة التالية</button></div>
-</div></div>
-<div class="certificate" id="certificate"><div class="award">🏅</div><h2>شهادة مشاركة وتقدير</h2>
-<p>تُمنح هذه الشهادة للطالبة</p><input id="studentName" placeholder="اكتبي اسم الطالبة هنا" aria-label="اسم الطالبة">
-<p>تقديرًا لمشاركتها المميزة في نشاط<br><strong>عجلة القيم الست</strong><br>ووعيها بأهمية الانتماء الوطني والانضباط والتسامح والتعاون والأمانة والعزيمة.</p>
-<div class="cert-footer"><div>اسم المعلمة<strong>هند القرشي</strong></div><div>التاريخ<strong>........................</strong></div></div>
-<p style="color:#b17b2d;font-weight:bold">قيمنا أخلاقنا… وبها نرتقي ✨</p>
-<div class="no-print"><button class="print-btn" onclick="window.print()">🖨️ طباعة الشهادة / حفظ PDF</button></div></div>
-</section><p class="small">أكملي القيم الست، ثم اكتبي اسم الطالبة واطبعي الشهادة أو احفظيها PDF.</p></main>
+:root{--bg:#f3f8f4;--card:#fff;--ink:#153d2e;--line:#cfe0d5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1c16;--card:#182a21;--ink:#e8f5ed;--line:#2f4a3c}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1c16;--card:#182a21;--ink:#e8f5ed;--line:#2f4a3c}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.7 Tajawal,sans-serif;text-align:center}
+main{max-width:460px;margin:auto;padding:16px}
+h1{margin:0;font-size:2rem}p{margin:6px 0}
+.w{position:relative;width:min(100%,360px);margin:18px auto}
+.w:before{content:"";position:absolute;z-index:2;top:-8px;left:calc(50% - 14px);border:14px solid transparent;border-top:26px solid var(--ink)}
+svg{width:100%;display:block;transition:transform 3.5s cubic-bezier(.15,.8,.2,1)}
+button,input{font:800 1.05rem Tajawal,sans-serif;border-radius:12px;padding:12px 18px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+button{cursor:pointer;margin:4px}.go{background:#0b6e45;border-color:#0b6e45;color:#fff}button:disabled{opacity:.6}
+.box{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:14px;margin-top:14px}
+.box button{display:block;width:100%;margin:8px 0}
+input{width:100%;box-sizing:border-box;margin:8px 0;text-align:center}
+img{max-width:100%;border-radius:8px;margin-top:10px}[hidden]{display:none}
+</style></head><body><main>
+<h1>عجلة القيم</h1><p><b>المعلمة: هند القرشي</b></p><p>أدر العجلة، أجب عن السؤال، واجمع النجوم</p>
+<div class="w"><svg id="wheel" viewBox="-102 -102 204 204"></svg></div>
+<button class="go" id="spin">أدر العجلة</button><button id="reset">ابدأ من جديد</button><button id="snd">🔊 الصوت يعمل</button>
+<p id="score"></p>
+<div class="box" id="q" hidden></div>
+<div class="box" id="end" hidden><h2>🎉 أكملتِ القيم الست</h2>
+<input id="name" placeholder="اكتب اسم الطالب أو الطالبة" maxlength="40">
+<button class="go" id="make">إصدار الشهادة</button><div id="out"></div></div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
-const values=[
-{name:"الانتماء الوطني",text:"الولاء وحفظ الوطن والاعتزاز بالقيادة والهوية الوطنية.",tip:"اذكري سلوكًا يدل على حب الوطن والمحافظة على ممتلكاته."},
-{name:"الانضباط",text:"تحمّل المسؤولية في الالتزام بالأنظمة والتعليمات، وإدارة وقتي وأدائي بانتظام.",tip:"كيف تستعدين ليومك الدراسي وتلتزمين بالوقت؟"},
-{name:"التسامح",text:"التسامح والصبر في اللين والرفق والقبول بالآخرين.",tip:"ماذا تفعلين إذا اختلفتِ مع إحدى زميلاتك؟"},
-{name:"التعاون",text:"المشاركة في تقديم المساعدة والعمل مع الآخرين بروح الفريق.",tip:"اقترحي عملًا تتعاونين فيه مع زميلاتك داخل الصف."},
-{name:"الأمانة",text:"حفظ الأمانة، والصدق في القول والفعل، وصون ممتلكات المدرسة والعامة.",tip:"كيف تحافظين على أمانة زميلتك وممتلكات المدرسة؟"},
-{name:"العزيمة",text:"الاجتهاد والسعي المستمر بالإصرار والمثابرة لتحقيق الأهداف.",tip:"اذكري هدفًا تريدين تحقيقه، وما الخطوة التي تساعدك على الوصول إليه."}
-];
-let angle=0,spinning=false,seen=new Set();
-const group=document.getElementById("wheelGroup");
-function progress(){document.getElementById("progress").innerHTML=values.map((v,i)=>'<span class="dot '+(seen.has(i)?"done":"")+'"></span>').join("")}
-function reveal(i){let v=values[i];seen.add(i);document.getElementById("valueTitle").textContent="✨ "+v.name;document.getElementById("valueText").textContent=v.text;document.getElementById("challenge").textContent="💡 تحدّي القيمة: "+v.tip;document.getElementById("next").disabled=false;document.getElementById("next").textContent=seen.size===6?"عرض الشهادة 🏅":"القيمة التالية";progress()}
-document.getElementById("spin").addEventListener("click",()=>{
- if(spinning)return;
- if(seen.size===6){document.getElementById("certificate").style.display="block";document.getElementById("certificate").scrollIntoView({behavior:"smooth"});return}
- const available=values.map((v,i)=>i).filter(i=>!seen.has(i));const target=available[Math.floor(Math.random()*available.length)];
- spinning=true;document.getElementById("spin").disabled=true;document.getElementById("next").disabled=true;
- const desired=((-(target+.5)*60)%360+360)%360;const current=((angle%360)+360)%360;const delta=(desired-current+360)%360+1800;
- angle+=delta;group.style.transform="rotate("+angle+"deg)";
- setTimeout(()=>{spinning=false;document.getElementById("spin").disabled=false;reveal(target)},4350);
-});
-document.getElementById("next").addEventListener("click",()=>{
- if(seen.size===6){document.getElementById("certificate").style.display="block";document.getElementById("certificate").scrollIntoView({behavior:"smooth"})}
- else{document.getElementById("valueTitle").textContent="أحسنتِ! تابعي اكتشاف القيم 🌷";document.getElementById("valueText").textContent="اضغطي على «أدر العجلة» لاكتشاف قيمة جديدة.";document.getElementById("challenge").textContent="💡 تذكّري: كل قيمة نطبقها تجعل مدرستنا ومجتمعنا أجمل.";document.getElementById("next").disabled=true}
-});
-progress();
+const V=[
+["الانتماء الوطني","#0b6e45","الولاء، وحفظ الوطن والاعتزاز بالقيادة والهوية الوطنية.","كيف تعبّر عن انتمائك لوطنك؟","أحافظ على مرافقه وأعتز بهويتي","أتلف الممتلكات العامة","لا أهتم بمناسباته"],
+["الانضباط","#b7740c","تحمّل المسؤولية في الالتزام بالأنظمة والتعليمات، وإدارة وقتي وأدائي بانتظام.","جرس الحصة رنّ، ماذا تفعل؟","أدخل الفصل في الوقت","أتأخر في الساحة","أتجول في الممرات"],
+["العزيمة","#1763b6","الاجتهاد والسعي المستمر بالإصرار والمثابرة لتحقيق الأهداف.","صعبت عليك مسألة، ماذا تفعل؟","أحاول مرة أخرى وأطلب المساعدة","أتركها وأستسلم","أنقل الحل من زميلي"],
+["التسامح","#7b3fa0","التسامح والصبر في اللين والرفق والقبول بالآخرين.","اصطدم بك زميلك دون قصد واعتذر، ماذا تفعل؟","أقبل اعتذاره بلطف","أصرخ عليه","أرد له الاصطدام"],
+["الأمانة","#56751f","حفظ الأمانة، والصدق في القول والفعل، وصون ممتلكات المدرسة والعامة.","وجدت قلمًا ليس لك، ماذا تفعل؟","أسلّمه للمعلمة","أحتفظ به","أخفيه"],
+["التعاون","#a3294f","المشاركة في تقديم المساعدة والعمل مع الآخرين بروح الفريق.","في العمل الجماعي، ماذا تفعل؟","أشارك زملائي وأساعدهم","أترك العمل لغيري","أرفض رأي الفريق"]];
+const $=id=>document.getElementById(id),pt=(a,r)=>[r*Math.sin(a*Math.PI/180),-r*Math.cos(a*Math.PI/180)];
+let done=[],rot=0,stars=0,sound=true,busy=false,ac,pdf;
+$("wheel").innerHTML=V.map((v,i)=>`<path d="M0 0L${pt(i*60,100)}A100 100 0 0 1 ${pt(i*60+60,100)}Z" fill="${v[1]}" stroke="#fff" stroke-width="1.5"/><text transform="rotate(${i*60+30}) translate(0 -68)" text-anchor="middle" fill="#fff" font-size="${i?11:8.5}" font-weight="800" direction="rtl">${v[0]}</text>`).join("")+'<circle r="18" fill="#fff"/><text y="7" text-anchor="middle" font-size="20">🌟</text>';
+function beep(list){if(!sound)return;try{ac=ac||new AudioContext();ac.resume();list.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.12;o.frequency.value=f;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.2)})}catch(e){}}
+const score=()=>$("score").textContent=`⭐ النجوم: ${stars} من ${V.length}`;score();
+let timer;
+$("spin").onclick=()=>{if(busy||done.length==6)return;busy=true;$("spin").disabled=true;$("q").hidden=true;
+const left=[0,1,2,3,4,5].filter(i=>!done.includes(i)),i=left[Math.random()*left.length|0];
+rot+=1800+((330-i*60-rot)%360+360)%360;$("wheel").style.transform=`rotate(${rot}deg)`;beep([400,450,500,550]);
+timer=setTimeout(()=>ask(i),3600)};
+function ask(i){const v=V[i],q=$("q");q.hidden=false;q.style.borderColor=v[1];
+q.innerHTML=`<h2>${v[0]}</h2><p>${v[2]}</p><p><b>${v[3]}</b></p>`;
+const msg=document.createElement("p");
+v.slice(4).map((t,k)=>[t,k==0]).sort(()=>Math.random()-.5).forEach(([t,ok])=>{const b=document.createElement("button");b.textContent=t;
+b.onclick=()=>{if(!ok){msg.textContent="حاول مرة أخرى 💪";b.disabled=true;beep([220,180]);return}
+q.querySelectorAll("button").forEach(x=>x.disabled=true);b.className="go";b.disabled=false;b.onclick=null;
+done.push(i);stars++;score();msg.textContent="أحسنت! إجابة صحيحة 👏⭐";beep([523,659,784,1046]);busy=false;
+if(done.length<6)$("spin").disabled=false;else{$("end").hidden=false}};q.append(b)});
+q.append(msg);q.scrollIntoView({behavior:"smooth"})}
+$("reset").onclick=()=>{clearTimeout(timer);done=[];stars=0;busy=false;score();$("q").hidden=$("end").hidden=true;$("spin").disabled=false;$("out").innerHTML="";$("name").value=""};
+$("snd").onclick=e=>{sound=!sound;e.target.textContent=sound?"🔊 الصوت يعمل":"🔇 الصوت متوقف"};
+$("make").onclick=async()=>{const n=$("name").value.trim();if(!n){$("name").focus();$("name").placeholder="اكتب الاسم أولًا";return}
+try{await document.fonts.load("800 60px Tajawal","شهادة");await document.fonts.load("500 40px Tajawal","شهادة")}catch(e){}
+const c=document.createElement("canvas");c.width=1754;c.height=1240;const x=c.getContext("2d");
+x.fillStyle="#fffdf7";x.fillRect(0,0,1754,1240);x.strokeStyle="#0b6e45";x.lineWidth=28;x.strokeRect(40,40,1674,1160);x.strokeStyle="#c79a2b";x.lineWidth=6;x.strokeRect(80,80,1594,1080);
+x.direction="rtl";x.textAlign="center";
+const t=(s,y,z,col="#153d2e",w=800,px=877)=>{x.font=`${w} ${z}px Tajawal,sans-serif`;x.fillStyle=col;x.fillText(s,px,y,1500)};
+t("شهادة تقدير",260,110,"#0b6e45");t("تُمنح هذه الشهادة إلى",380,46,"#153d2e",500);t(n,500,84,"#9a6f0c");
+t("لإتمام نشاط عجلة القيم بنجاح، والتميّز في القيم الست:",610,46,"#153d2e",500);
+V.forEach((v,i)=>t("★ "+v[0],720+(i/3|0)*90,44,v[1],800,1320-(i%3)*443));
+t("مع تمنياتي لك بدوام التفوق",930,42,"#153d2e",500);
+t("المعلمة: هند القرشي",1070,46,"#153d2e",800,1300);t("التاريخ: "+new Date().toLocaleDateString("ar-SA-u-ca-gregory"),1070,40,"#153d2e",500,450);
+const url=c.toDataURL("image/jpeg",.92),out=$("out");out.innerHTML="";
+const img=new Image();img.src=url;img.alt="الشهادة";out.append(img);
+try{pdf=new jspdf.jsPDF({orientation:"landscape",unit:"mm",format:"a4"});pdf.addImage(url,"JPEG",0,0,297,210)}catch(e){pdf=null}
+const d=window.claude?await claude.use("downloads"):null;
+const b=document.createElement("button");b.className="go";b.textContent="تنزيل الشهادة PDF";
+const m=document.createElement("p");
+if(pdf&&(d||!window.claude)){out.append(b,m);b.onclick=async()=>{try{if(d)await d.save({filename:"certificate.pdf",data:pdf.output("blob")});else pdf.save("certificate.pdf")}catch(e){m.textContent="لم يتم التنزيل. اضغط الزر مرة أخرى."}}}
+else{m.textContent="تنزيل PDF غير متاح هنا. اضغط مطولًا على صورة الشهادة لحفظها.";out.append(m)}};
 </script></body></html>
